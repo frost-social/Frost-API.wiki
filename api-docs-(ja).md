@@ -4,17 +4,17 @@
 
     POST /posts/post_status
 
-#### Body Parameters
+#### Bodyパラメータ
 
 - `text`: string
 - `attachments` (optional): fileId[]
 
-#### Request
+#### リクエスト
 ```json
 { "text": "piyo" }
 ```
 
-#### Response
+#### レスポンス
 ```json
 {
     "postStatus": {
