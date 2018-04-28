@@ -9,7 +9,7 @@
 - `text`: string
 - `attachments` (optional): fileId[]
 
-#### リクエスト
+#### リクエスト例
 ```json
 { "text": "piyo" }
 ```
