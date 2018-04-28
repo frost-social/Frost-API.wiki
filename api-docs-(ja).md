@@ -5,9 +5,10 @@
     POST /posts/post_status
 
 #### パラメータ
-
-- `text`: string
-- `attachments` (optional): fileId[]
+| パラメータ名 | 型 | 備考 |
+|------|------|------|
+| text | string |
+| attachments | fileId[] | 任意 |
 
 #### リクエスト例
 ```json
