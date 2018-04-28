@@ -24,7 +24,7 @@
         "id": "5ae3f9f630f9d22b8499f162",
         "text": "piyo",
         "type": "status",
-        "user": { "ユーザーオブジェクトが入ります" },
+        "user": { "Userオブジェクトが入ります" },
         "userId": "5972e8f4d61aea367cbf6972"
     }
 }
