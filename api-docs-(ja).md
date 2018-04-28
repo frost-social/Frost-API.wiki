@@ -1,1 +1,1 @@
-comming soon
+まだ何もありません
