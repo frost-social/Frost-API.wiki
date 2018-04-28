@@ -62,7 +62,7 @@
     "postStatus": {
         "createdAt": 1524890102,
         "id": "5ae3f9f630f9d22b8499f162",
-        "text": "piyo",
+        "text": "コーヒー1杯で1回です",
         "type": "status",
         "user": { "Userオブジェクトが入ります" },
         "userId": "5972e8f4d61aea367cbf6972"
