@@ -4,7 +4,7 @@
 
     POST /posts/post_status
 
-#### Bodyパラメータ
+#### パラメータ
 
 - `text`: string
 - `attachments` (optional): fileId[]
@@ -15,6 +15,7 @@
 ```
 
 #### レスポンス
+    status: 200 OK
 ```json
 {
     "postStatus": {
