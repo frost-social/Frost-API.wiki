@@ -1,5 +1,31 @@
 まだ内容は多くありません
 
+## オブジェクト
+## User
+```json
+{
+    "user": {
+        "createdAt": 1500702964,
+        "description": "data",
+        "followersCount": 3,
+        "followingsCount": 5,
+        "iconFileId": "5a813952bf8f203120a6b189",
+        "id": "5972e8f4d61aea367cbf6972",
+        "name": "aaa",
+        "postsCount": {
+            "status": 173
+        },
+        "screenName": "testuser2"
+    }
+}
+```
+
+## エンドポイント
+----
+***目次***
+- [新しいstatusポストを投稿する](api-docs-(ja)#新しいstatusポストを投稿する)
+----
+
 ### 新しいStatusポストを投稿する
 
     POST /posts/post_status
