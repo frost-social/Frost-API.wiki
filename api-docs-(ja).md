@@ -7,8 +7,8 @@
 #### パラメータ
 | パラメータ名 | 型 | 備考 |
 |------|------|------|
-| text | string |
-| attachments | fileId[] | 任意 |
+| text | string | **必須**。ポストの本文を指定します。 |
+| attachments | fileId[] | 添付するメディアのIDを配列で指定します。 |
 
 #### リクエスト例
 ```json
