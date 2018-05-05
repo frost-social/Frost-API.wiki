@@ -79,8 +79,8 @@ AccessTokenを利用することで付与(Grant)されているスコープ範�
 # Streaming APIs
 WebSocketプロトコルに従って接続します。  
 `wss://(APIのURL)?access_token=(AccessToken)`に接続してください。
+Streaming APIsでは共通して、JSON形式のデータをWebSocketのUTF-8メッセージとしてリクエストします。
 
-Streaming APIsではJSON形式でリクエストを送信します。
 ## JSONデータに含める属性
 - "type" 属性:
   利用するAPIの種類を表します。
