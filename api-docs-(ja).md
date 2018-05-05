@@ -80,6 +80,24 @@ AccessTokenを利用することで付与(Grant)されているスコープ範�
 WebSocketプロトコルに従って接続します。  
 `wss://(APIのURL)?access_token=(AccessToken)`に接続してください。
 
+Streaming APIsではJSON形式でリクエストを送信します。
+## JSONデータに含めるパラメータ
+- type属性:
+  利用するAPIの種類を表します。
+- data属性:
+  送信するパラメータを表します。
+
+## リクエスト例
+```json
+{
+  "type":"rest",
+  "data": {
+    "endpoint":"/",
+    "method":"get"
+  } 
+}
+```
+
 ## Request API
 各エンドポイントへのリクエストをストリーミング上から行えるようにするAPIです。  
 HTTPリクエストがその都度発生しないため高速です。  
