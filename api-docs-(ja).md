@@ -1,22 +1,22 @@
-まだ内容は多くありません。充実させるために加筆が求められています。  
+    内容を充実させるために加筆が求められています。
+# お知らせ
+**運用中のFrost-APIは、まもなく OAuth 2.0(Authorization Code Grant)に対応する見込みです。**  
+現時点では古い仕様のAPIが公式アプリケーションに対してのみ提供されています。  
+新しい仕様のFrost-APIは連携アプリケーションを登録することによって利用が可能になる予定です。  
 
-## 概要
-**運用中のAPIは、まもなく OAuth 2.0(Authorization Code Grant)に対応する見込みです。**  
+----
+***目次***
+- [REST API](api-docs-(ja)#rest-api)
+- [Streaming APIs](api-docs-(ja)#streaming-apis)
+  - [Request API](api-docs-(ja)#request-api)
+  - [Event API](api-docs-(ja)#event-api)
+----
 
-AccessTokenを利用することで付与(Grant)されているスコープ範囲の操作が可能になります。必要なスコープの詳細はそれぞれのエンドポイントの項目を参照してください。  
-
-## アクセス方法
-アクセス方法を選択可能です:
-- HTTPによるRESTfulなアクセス
-  - 一般的な方法です。  
-  リクエストの`Authorization: Bearer`ヘッダーにAccessTokenを付加してください。
-- WebSocket接続によるアクセス
-  - HTTPリクエストがその都度発生しないため高速です。
-  - 以下の形式で接続してください:  
-  `wss://(APIのURL)?access_token=(AccessToken)`
-
+# REST API
+HTTPリクエストすることによって各種操作を行う基本的なAPIです。  
+AccessTokenを利用することで付与(Grant)されているスコープ範囲の操作が可能になります。必要なスコープについての詳細は各エンドポイントの項目を参照してください。
 ## オブジェクト
-## User
+### User
 ```json
 {
     "user": {
@@ -73,3 +73,20 @@ AccessTokenを利用することで付与(Grant)されているスコープ範�
     }
 }
 ```
+
+[執筆中]
+
+# Streaming APIs
+WebSocketプロトコルに従って接続します。  
+`wss://(APIのURL)?access_token=(AccessToken)`に接続してください。
+
+## Request API
+各エンドポイントへのリクエストをストリーミング上から行えるようにするAPIです。  
+HTTPリクエストがその都度発生しないため高速です。  
+
+[執筆中]
+
+## Event API
+リアルタイムにタイムラインや通知を受信するためのAPIです。  
+
+[執筆中]
