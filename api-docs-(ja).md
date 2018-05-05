@@ -1,15 +1,18 @@
-まだ内容は多くありません
+まだ内容は多くありません  
 
 ## 概要
-運用中のAPIはまもなくOAuth 2.0に対応する見込みです。  
-リクエストの`Authorization: Bearer`ヘッダーにAccessTokenを付加することで、そのAccessTokenに付与(Grant)されているスコープ範囲の操作が利用可能になります。定義されているスコープの詳細はそれぞれのエンドポイントを参照してください。  
+**運用中のAPIはまもなくOAuth 2.0(Authorization Code Grant)に対応する見込みです。**  
+AccessTokenを利用することで付与(Grant)されているスコープ範囲の操作が可能になります。必要なスコープの詳細はそれぞれのエンドポイントの項目を参照してください。  
 
 ## アクセス方法
 アクセス方法を選択可能です:
 - HTTPによるRESTfulなアクセス
-  - 一般的な方法です。
+  - 一般的な方法です。  
+  リクエストの`Authorization: Bearer`ヘッダーにAccessTokenを付加してください。
 - WebSocket接続によるアクセス
   - HTTPリクエストがその都度発生しないため高速です。
+  - 以下の形式で接続してください:  
+  `wss://(APIのURL)?access_token=(AccessToken)`
 
 ## オブジェクト
 ## User
