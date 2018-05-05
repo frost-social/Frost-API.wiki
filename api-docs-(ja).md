@@ -1,7 +1,8 @@
 まだ内容は多くありません  
 
 ## 概要
-**運用中のAPIはまもなくOAuth 2.0(Authorization Code Grant)に対応する見込みです。**  
+**運用中のAPIは、まもなく OAuth 2.0(Authorization Code Grant)に対応する見込みです。**  
+
 AccessTokenを利用することで付与(Grant)されているスコープ範囲の操作が可能になります。必要なスコープの詳細はそれぞれのエンドポイントの項目を参照してください。  
 
 ## アクセス方法
