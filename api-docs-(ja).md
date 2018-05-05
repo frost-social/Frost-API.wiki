@@ -14,7 +14,7 @@
 
 # REST API
 HTTPリクエストすることによって各種操作を行う基本的なAPIです。  
-AccessTokenを利用することで付与(Grant)されているスコープ範囲の操作が可能になります。必要なスコープについての詳細は各エンドポイントの項目を参照してください。
+AccessTokenを利用することで付与(Grant)されているスコープ範囲の操作が可能になります。必要なスコープについての詳細は各エンドポイントの項目を参照してください。  
 ## オブジェクト
 ### User
 ```json
@@ -78,14 +78,14 @@ AccessTokenを利用することで付与(Grant)されているスコープ範�
 
 # Streaming APIs
 WebSocketプロトコルに従って接続します。  
-`wss://(APIのURL)?access_token=(AccessToken)`に接続してください。
-Streaming APIsでは共通して、JSON形式のデータをWebSocketのUTF-8メッセージとしてリクエストします。
+`wss://(APIのURL)?access_token=(AccessToken)`に接続してください。  
+Streaming APIsでは共通して、JSON形式のデータをWebSocketのUTF-8メッセージとしてリクエストします。  
 
 ## JSONデータに含める属性
 - "type" 属性:
-  利用するAPIの種類を表します。
+  利用するAPIの種類を表します。  
 - "data" 属性:
-  送信するパラメータを表します。
+  送信するパラメータを表します。  
 
 ## リクエスト例
 ```json
