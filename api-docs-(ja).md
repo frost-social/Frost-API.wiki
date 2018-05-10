@@ -38,7 +38,7 @@ AccessTokenを利用することで付与(Grant)されているスコープ範�
 ## エンドポイント
 ----
 ***目次***
-- [新しいstatusポストを投稿する](api-docs-(ja)#新しいstatusポストを投稿する)
+- [POST /posts/post_status - 新しいstatusポストを投稿する](api-docs-(ja)#新しいstatusポストを投稿する)
 ----
 
 ### 新しいStatusポストを投稿する
