@@ -52,7 +52,8 @@ AccessTokenを利用することで付与(Grant)されているスコープ範�
 ## エンドポイント
 ----
 ***目次***
-- [POST /posts/post_status - 新しいstatusポストを投稿する](api-docs-(ja)#新しいstatusポストを投稿する)
+- [POST /posts/post_status - 新しいStatusポストを投稿する](api-docs-(ja)#新しいstatusポストを投稿する)
+- [GET /users/:userId/timelines/home - ユーザーのホームタイムラインを一覧で取得する](api-docs-(ja)#ユーザーのホームタイムラインを一覧で取得する)
 ----
 
 ### 新しいStatusポストを投稿する
@@ -97,6 +98,34 @@ AccessTokenを利用することで付与(Grant)されているスコープ範�
         },
         "userId": "5972e8f4d61aea367cbf6972"
     }
+}
+```
+
+----
+
+### ユーザーのホームタイムラインを一覧で取得する
+
+    GET /users/:userId/timelines/home
+
+#### 必要なスコープ
+- `post.read`
+- `user.read`
+
+#### パラメータ
+| パラメータ名 | 型 | 備考 |
+|------|------|------|
+| limit | int | 取得したい件数を指定します。最大100件。デフォルト値は30件。 |
+
+#### リクエスト例
+```
+GET /users/5972e8f4d61aea367cbf6972/timelines/home?limit=5
+```
+
+#### レスポンス
+    status: 200 OK
+```json
+{
+    "posts": [{ "postオブジェクト" }, { "postオブジェクト" }, ...]
 }
 ```
 
