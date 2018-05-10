@@ -4,7 +4,7 @@
 新しい仕様のFrost-APIは連携アプリケーションを登録することによって利用が可能になる予定です。  
 
 ----
-***関連リンク***
+***API一覧***
 - [REST API](api-docs-(ja)-of-REST-API)
 - [Streaming APIs](api-docs-(ja)-of-Streaming-APIs)
 ----
