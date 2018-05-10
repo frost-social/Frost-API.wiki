@@ -7,6 +7,8 @@
 ***API一覧***
 - [REST API](api-docs-(ja)-of-REST-API)
 - [Streaming APIs](api-docs-(ja)-of-Streaming-APIs)
+  - [Request API](api-docs-(ja)-of-Streaming-APIs#request-api)
+  - [Event API](api-docs-(ja)-of-Streaming-APIs#event-api)
 ----
 ***サポートライブラリ***
 - [Frost SDK for .NET](https://github.com/Frost-Dev/frost-sdk-dotnet)
