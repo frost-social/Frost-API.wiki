@@ -77,26 +77,26 @@ AccessTokenを利用することで付与(Grant)されているスコープ範�
     status: 200 OK
 ```json
 {
-	"postStatus": {
-		"createdAt": 1524890102,
-		"id": "5ae3f9f630f9d22b8499f162",
-		"text": "コーヒー1杯で1回です",
-		"type": "status",
-		"user": {
-			"createdAt": 1500702964,
-			"description": "コーヒーが好きです",
-			"followersCount": 3,
-			"followingsCount": 5,
-			"iconFileId": "5a813952bf8f203120a6b189",
-			"id": "5972e8f4d61aea367cbf6972",
-			"name": "香風智乃",
-			"postsCount": {
-				"status": 173
-			},
-			"screenName": "chino"
-		},
-		"userId": "5972e8f4d61aea367cbf6972"
-	}
+    "postStatus": {
+        "createdAt": 1524890102,
+        "id": "5ae3f9f630f9d22b8499f162",
+        "text": "コーヒー1杯で1回です",
+        "type": "status",
+        "user": {
+            "createdAt": 1500702964,
+            "description": "コーヒーが好きです",
+            "followersCount": 3,
+            "followingsCount": 5,
+            "iconFileId": "5a813952bf8f203120a6b189",
+            "id": "5972e8f4d61aea367cbf6972",
+            "name": "香風智乃",
+            "postsCount": {
+                "status": 173
+            },
+            "screenName": "chino"
+        },
+        "userId": "5972e8f4d61aea367cbf6972"
+    }
 }
 ```
 
