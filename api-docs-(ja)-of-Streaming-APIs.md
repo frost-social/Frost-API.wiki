@@ -1,4 +1,9 @@
 # Streaming APIs
+----
+***目次***
+- [Request API](api-docs-(ja)-of-Streaming-APIs#request-api)
+- [Event API](api-docs-(ja)-of-Streaming-APIs#event-api)
+----
 WebSocketプロトコルに従って接続します。  
 `wss://(APIのURL)?access_token=(AccessToken)`に接続してください。  
 Streaming APIsでは共通して、以下に示す形式のJSONデータをWebSocketのUTF-8メッセージとしてリクエストします。  
