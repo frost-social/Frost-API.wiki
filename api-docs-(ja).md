@@ -7,9 +7,7 @@
 ----
 ***目次***
 - [REST API](api-docs-(ja)#rest-api)
-- [Streaming APIs](api-docs-(ja)#streaming-apis)
-  - [Request API](api-docs-(ja)#request-api)
-  - [Event API](api-docs-(ja)#event-api)
+- [Streaming APIs](api-docs-(ja)-of-Streaming-APIs)
 ----
 
 # REST API
