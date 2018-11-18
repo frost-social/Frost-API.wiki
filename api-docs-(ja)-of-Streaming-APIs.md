@@ -18,11 +18,10 @@ Streaming APIsでは共通して、以下に示す形式のJSONデータをWebSo
 ### リクエスト例
 ```json
 {
-  "type":"rest",
+  "type":"request",
   "data": {
-    "endpoint":"/",
-    "method":"get"
-  } 
+    "endpoint":"/info/get"
+  }
 }
 ```
 
