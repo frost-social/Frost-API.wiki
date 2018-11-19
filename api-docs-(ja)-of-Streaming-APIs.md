@@ -1,4 +1,4 @@
-    内容を充実させるために加筆が求められています。
+    内容の書き換えが進行中です。
 # Streaming APIs
 ----
 ***目次***
@@ -6,32 +6,79 @@
 - [Event API](api-docs-(ja)-of-Streaming-APIs#event-api)
 ----
 WebSocketプロトコルに従って接続します。  
-`wss://(APIのURL)?access_token=(AccessToken)`に接続してください。  
+`wss://(APIサーバのドメイン名)?access_token=(AccessToken)`に接続してください。  
 Streaming APIsでは共通して、以下に示す形式のJSONデータをWebSocketのUTF-8メッセージとしてリクエストします。  
 
-### JSONデータに含める必要のあるプロパティ
-- "type" プロパティ:
-  利用するAPIの種類を表します。  
-- "data" プロパティ:
-  送信するパラメータを表します。  
+### Streaming APIsでやり取りされるデータのフォーマットについて
+Streaming APIsは、JSONデータをWebSocketのUTF-8メッセージとしてやり取りすることによって利用されます。
+やり取りされるJSONデータは、以下のメンバを含んでいる必要があります。
 
-### リクエスト例
+メンバ名|説明
+-------|-----------------------------------------------------------
+type   |利用するAPIの名前を指定します。(API名 と呼ばれます)
+data   |各APIの利用に必要なデータを指定します。(プロパティ と呼ばれます)
+
+- 例 (Request APIの場合)
 ```json
 {
   "type":"request",
   "data": {
-    "endpoint":"/info/get"
+    "endpoint":"/posting/create-chat",
+    "params": {
+        "text": "hello"
+    },
+    "id": "1"
   }
 }
 ```
 
 ## Request API
 各エンドポイントへのリクエストをストリーミング上から行えるようにするAPIです。  
-HTTPリクエストがその都度発生しないため高速です。  
+HTTPリクエストがその都度発生しないため、オーバーヘッドを小さくすることが出来ます。  
 
-[執筆中]
+### エンドポイントにリクエストする
+#### API名
+    request
+#### プロパティ
+プロパティ名|型            |必須
+-----------|--------------|------
+id         |int or string |True
+endpoint   |string        |True
+params     |object        |False
+
+- 例
+```json
+{
+  "type":"request",
+  "data": {
+    "endpoint":"/posting/create-chat",
+    "params": {
+        "text": "hello"
+    },
+    "id": "1"
+  }
+}
+```
 
 ## Event API
 リアルタイムにタイムラインや通知を受信するためのAPIです。  
+
+### イベントストリームを購読する
+#### API名
+    event.subscribe
+#### プロパティ
+プロパティ名|型            |必須
+-----------|--------------|------
+id         |int or string |True
+sourceType |string        |True
+
+### イベントストリームを購読解除する
+#### API名
+    event.unubscribe
+#### プロパティ
+プロパティ名|型            |必須
+-----------|--------------|------
+id         |int or string |True
+sourceType |string        |True
 
 [執筆中]
