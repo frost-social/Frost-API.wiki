@@ -108,6 +108,10 @@ idプロパティは`number`型もしくは`string`型である必要があり�
 ## EventStream API
 リアルタイムにタイムラインや通知を受信するためのAPIです。  
 
+##### sourceNameに指定できる値
+- "homeTimeline"
+- "notification" (comming soon)
+
 ### イベントストリームを購読する
 #### イベント名
 `eventStream.subscribe`
@@ -130,7 +134,10 @@ idプロパティは`number`型もしくは`string`型である必要があり�
 }
 ```
 
-idプロパティは`number`型もしくは`string`型である必要がありますが、`number`型として渡された数値は整数であるべきです。小数を含む数値を指定することは推奨されません。
+idプロパティは`number`型もしくは`string`型である必要がありますが、`number`型として渡された数値は整数であるべきです。小数を含む数値を指定することは推奨されません。  
+
+sourceNameに指定できる値については[こちら](api-docs-(ja)-of-Streaming-APIs#sourceNameに指定できる値)を参照してください。  
+
 
 #### 例  
 ##### リクエスト
