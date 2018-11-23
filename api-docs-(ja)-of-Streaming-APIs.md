@@ -19,16 +19,12 @@ data   | APIの利用に必要なデータを指定します。(イベントデ�
 
 Streaming APIsではこのオブジェクトのことを「イベントオブジェクト」と呼んでいます。  
 
-- 例 (Request APIのリクエストの場合)
+### 例
 ```json
 {
-  "event": "request",
+  "event": "イベント名",
   "data": {
-    "id": "4",
-    "endpoint": "/posting/create-chat",
-    "params": {
-      "text": "コーヒー1杯で1回です"
-    }
+    "イベントデータA": "value"
   }
 }
 ```
@@ -40,15 +36,27 @@ HTTPリクエストがその都度発生しないため、オーバーヘッド�
 ### エンドポイントにリクエストする
 #### イベント名
 `request`
-#### イベントデータ
-プロパティ名|型            |必須
------------|--------------|------
-id         |int or string |True
-endpoint   |string        |True
-params     |object        |False
+#### イベントデータの構造(リクエスト)
+```
+{
+  id: number(integer) | string,
+  endpoint: string,
+  params: object?
+}
+```
 
-- 例
-リクエスト
+#### イベントデータ(レスポンス)
+```
+{
+  id: number(integer) | string,
+  success: boolean,
+  statusCode: number,
+  resource: any?
+}
+```
+
+#### 例
+##### リクエスト
 ```json
 {
   "event":"request",
@@ -61,7 +69,7 @@ params     |object        |False
   }
 }
 ```
-レスポンス
+##### レスポンス
 ```json
 {
   "event": "request",
@@ -101,14 +109,26 @@ params     |object        |False
 ### イベントストリームを購読する
 #### イベント名
 `eventStream.subscribe`
-#### イベントデータ
-プロパティ名|型            |必須
------------|--------------|------
-id         |int or string |True
-sourceName |string        |True
+#### イベントデータ(リクエスト)
+```
+{
+  id: number(integer) | string,
+  sourceName: string
+}
+```
 
-- 例
-リクエスト
+#### イベントデータ(レスポンス)
+```
+{
+  id: number(should integer) | string,
+  success: boolean,
+  message: string?,
+  error: {message: string}?
+}
+```
+
+#### 例  
+##### リクエスト
 ```json
 {
   "event": "eventStream.subscribe",
@@ -118,7 +138,7 @@ sourceName |string        |True
   }
 }
 ```
-レスポンス
+##### レスポンス
 ```json
 {
   "event": "eventStream.subscribe",
@@ -133,14 +153,27 @@ sourceName |string        |True
 ### イベントストリームを購読解除する
 #### イベント名
 `eventStream.unubscribe`
-#### イベントデータ
-プロパティ名|型            |必須
------------|--------------|------
-id         |int or string |True
-sourceName |string        |True
 
-- 例
-リクエスト
+#### イベントデータ(リクエスト)
+```
+{
+  id: number(integer) | string,
+  sourceName: string
+}
+```
+
+#### イベントデータ(レスポンス)
+```
+{
+  id: number(should integer) | string,
+  success: boolean,
+  message: string?,
+  error: {message: string}?
+}
+```
+
+#### 例
+##### リクエスト
 ```json
 {
   "event": "eventStream.unsubscribe",
@@ -150,7 +183,7 @@ sourceName |string        |True
   }
 }
 ```
-レスポンス
+##### レスポンス
 ```json
 {
   "event": "eventStream.unsubscribe",
