@@ -72,6 +72,17 @@ params     |object        |False
 id         |int or string |True
 sourceName |string        |True
 
+- 例
+```json
+{
+  "type": "event.subscribe",
+  "data": {
+    "id": "1",
+    "sourceName": "homeTimeline"
+  }
+}
+```
+
 ### イベントストリームを購読解除する
 #### API名
     event.unubscribe
@@ -80,5 +91,16 @@ sourceName |string        |True
 -----------|--------------|------
 id         |int or string |True
 sourceName |string        |True
+
+- 例
+```json
+{
+  "type": "event.unsubscribe",
+  "data": {
+    "id": "1",
+    "sourceName": "homeTimeline"
+  }
+}
+```
 
 [執筆中]
