@@ -23,7 +23,7 @@ data   | APIの利用に必要なデータを指定します。(イベントデ�
 {
   "event": "request",
   "data": {
-    "id": "2",
+    "id": "4",
     "endpoint": "/posting/create-chat",
     "params": {
       "text": "おはようございます"
@@ -56,7 +56,7 @@ params     |object        |False
     "params": {
         "text": "おはようございます"
     },
-    "id": "1"
+    "id": "3"
   }
 }
 ```
@@ -65,7 +65,7 @@ params     |object        |False
 {
   "event": "request",
   "data": {
-    "id": "2",
+    "id": "3",
     "success": true,
     "statusCode": 200,
     "resource": {
@@ -122,6 +122,7 @@ sourceName |string        |True
 {
   "event": "eventStream.subscribe",
   "data": {
+    "id": "1",
     "success": true,
     "message": "subscribed home timeline"
   }
@@ -143,7 +144,7 @@ sourceName |string        |True
 {
   "event": "eventStream.unsubscribe",
   "data": {
-    "id": "1",
+    "id": "2",
     "sourceName": "homeTimeline"
   }
 }
@@ -154,6 +155,7 @@ sourceName |string        |True
   "event": "eventStream.unsubscribe",
   "data": {
     "success": true,
+    "id": "2",
     "message": "unsubscribed home timeline"
   }
 }
