@@ -70,7 +70,7 @@ params     |object        |False
 プロパティ名|型            |必須
 -----------|--------------|------
 id         |int or string |True
-sourceType |string        |True
+sourceName |string        |True
 
 ### イベントストリームを購読解除する
 #### API名
@@ -79,6 +79,6 @@ sourceType |string        |True
 プロパティ名|型            |必須
 -----------|--------------|------
 id         |int or string |True
-sourceType |string        |True
+sourceName |string        |True
 
 [執筆中]
