@@ -209,5 +209,3 @@ sourceNameに指定できる値については[こちら](api-docs-(ja)-of-Strea
   }
 }
 ```
-
-[執筆中]
