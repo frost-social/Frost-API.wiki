@@ -6,13 +6,12 @@
 - [EventStream API](api-docs-(ja)-of-Streaming-APIs#eventstream-api)
 ----
 WebSocketプロトコルに従って接続します。  
-`wss://(APIサーバのドメイン名)?access_token=(AccessToken)`に接続してください。  
-Streaming APIsでは共通して、以下に示す形式のJSONデータをWebSocketのUTF-8メッセージとしてリクエストします。  
+`wss://(APIサーバのドメイン名)?access_token=(AccessToken)` に接続してください。  
 
-### Streaming APIsでやり取りされるデータ(イベントオブジェクト)のフォーマットについて
-Streaming APIsは、JSONオブジェクトをWebSocketのUTF-8メッセージとしてやり取りすることによって利用されます。
-やり取りされるJSONオブジェクトは、必ず**以下の2つのメンバを含んでいる必要があります**。
-Streaming APIsではこのオブジェクトのことを「イベントオブジェクト」と呼んでいます。
+## やり取りされるデータ(イベントオブジェクト)のフォーマットについて
+Streaming APIsは、JSONオブジェクトをWebSocketのUTF-8メッセージとしてやり取りすることによって利用されます。  
+やり取りされるJSONオブジェクトは、必ず**以下の2つのメンバを含んでいる必要があります**。  
+Streaming APIsではこのオブジェクトのことを「イベントオブジェクト」と呼んでいます。  
 
 メンバ名|説明
 -------|-----------------------------------------------------------
@@ -33,14 +32,14 @@ data   | APIの利用に必要なデータを指定します。(イベントデ�
 }
 ```
 
-# Request API
+## Request API
 各エンドポイントへのリクエストをストリーミング上から行えるようにするAPIです。  
 HTTPリクエストがその都度発生しないため、オーバーヘッドを小さくすることが出来ます。  
 
-## エンドポイントにリクエストする
-### イベント名
-    request
-### イベントデータ
+### エンドポイントにリクエストする
+#### イベント名
+`request`
+#### イベントデータ
 プロパティ名|型            |必須
 -----------|--------------|------
 id         |int or string |True
@@ -95,13 +94,13 @@ params     |object        |False
 }
 ```
 
-# EventStream API
+## EventStream API
 リアルタイムにタイムラインや通知を受信するためのAPIです。  
 
-## イベントストリームを購読する
-### イベント名
-    eventStream.subscribe
-### イベントデータ
+### イベントストリームを購読する
+#### イベント名
+`eventStream.subscribe`
+#### イベントデータ
 プロパティ名|型            |必須
 -----------|--------------|------
 id         |int or string |True
@@ -129,10 +128,10 @@ sourceName |string        |True
 }
 ```
 
-## イベントストリームを購読解除する
-### イベント名
-    eventStream.unubscribe
-### イベントデータ
+### イベントストリームを購読解除する
+#### イベント名
+`eventStream.unubscribe`
+#### イベントデータ
 プロパティ名|型            |必須
 -----------|--------------|------
 id         |int or string |True
