@@ -3,25 +3,26 @@
 ----
 ***目次***
 - [Request API](api-docs-(ja)-of-Streaming-APIs#request-api)
-- [Event API](api-docs-(ja)-of-Streaming-APIs#event-api)
+- [Events API](api-docs-(ja)-of-Streaming-APIs#events-api)
 ----
 WebSocketプロトコルに従って接続します。  
 `wss://(APIサーバのドメイン名)?access_token=(AccessToken)`に接続してください。  
 Streaming APIsでは共通して、以下に示す形式のJSONデータをWebSocketのUTF-8メッセージとしてリクエストします。  
 
-### Streaming APIsでやり取りされるデータのフォーマットについて
-Streaming APIsは、JSONデータをWebSocketのUTF-8メッセージとしてやり取りすることによって利用されます。
-やり取りされるJSONデータは、必ず**以下の2つのメンバを含んでいる必要があります**。
+### Streaming APIsでやり取りされるデータ(イベントオブジェクト)のフォーマットについて
+Streaming APIsは、JSONオブジェクトをWebSocketのUTF-8メッセージとしてやり取りすることによって利用されます。
+やり取りされるJSONオブジェクトは、必ず**以下の2つのメンバを含んでいる必要があります**。
+Streaming APIsではこのオブジェクトのことを「イベントオブジェクト」と呼んでいます。
 
 メンバ名|説明
 -------|-----------------------------------------------------------
-type   |利用するAPIの名前を指定します。(API名 と呼ばれます)
-data   |各APIの利用に必要なデータを指定します。(プロパティ と呼ばれます)
+event  | 利用するAPIに関連付いたイベント名を指定します。(イベント名 と呼ばれます)
+data   | APIの利用に必要なデータを指定します。(イベントデータ と呼ばれます)
 
 - 例 (Request APIのリクエストの場合)
 ```json
 {
-  "type": "request",
+  "event": "request",
   "data": {
     "id": "2",
     "endpoint": "/posting/create-chat",
@@ -37,9 +38,9 @@ data   |各APIの利用に必要なデータを指定します。(プロパテ�
 HTTPリクエストがその都度発生しないため、オーバーヘッドを小さくすることが出来ます。  
 
 ### エンドポイントにリクエストする
-#### API名
+#### イベント名
     request
-#### プロパティ
+#### イベントデータ
 プロパティ名|型            |必須
 -----------|--------------|------
 id         |int or string |True
@@ -50,7 +51,7 @@ params     |object        |False
 リクエスト
 ```json
 {
-  "type":"request",
+  "event":"request",
   "data": {
     "endpoint":"/posting/create-chat",
     "params": {
@@ -63,7 +64,7 @@ params     |object        |False
 レスポンス
 ```
 {
-  "type": "request",
+  "event": "request",
   "data": {
     "id": "2",
     "success": true,
@@ -94,13 +95,13 @@ params     |object        |False
 }
 ```
 
-## Event API
+## Events API
 リアルタイムにタイムラインや通知を受信するためのAPIです。  
 
 ### イベントストリームを購読する
-#### API名
-    event.subscribe
-#### プロパティ
+#### イベント名
+    events.subscribe
+#### イベントデータ
 プロパティ名|型            |必須
 -----------|--------------|------
 id         |int or string |True
@@ -110,7 +111,7 @@ sourceName |string        |True
 リクエスト
 ```json
 {
-  "type": "event.subscribe",
+  "event": "events.subscribe",
   "data": {
     "id": "1",
     "sourceName": "homeTimeline"
@@ -120,7 +121,7 @@ sourceName |string        |True
 レスポンス
 ```json
 {
-  "type": "event.subscribe",
+  "event": "events.subscribe",
   "data": {
     "success": true,
     "message": "subscribed home timeline"
@@ -129,9 +130,9 @@ sourceName |string        |True
 ```
 
 ### イベントストリームを購読解除する
-#### API名
-    event.unubscribe
-#### プロパティ
+#### イベント名
+    events.unubscribe
+#### イベントデータ
 プロパティ名|型            |必須
 -----------|--------------|------
 id         |int or string |True
@@ -141,7 +142,7 @@ sourceName |string        |True
 リクエスト
 ```json
 {
-  "type": "event.unsubscribe",
+  "event": "events.unsubscribe",
   "data": {
     "id": "1",
     "sourceName": "homeTimeline"
@@ -151,7 +152,7 @@ sourceName |string        |True
 レスポンス
 ```json
 {
-  "type": "event.unsubscribe",
+  "event": "events.unsubscribe",
   "data": {
     "success": true,
     "message": "unsubscribed home timeline"
