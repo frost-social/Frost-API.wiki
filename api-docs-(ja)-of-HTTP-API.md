@@ -45,8 +45,8 @@ AccessTokenを利用することで付与(Grant)されているスコープ範�
 ## エンドポイント
 ----
 ***目次***
-- [/posting/create-chat - 新しいChatポストを投稿する](api-docs-(ja)-of-REST-API#新しいchatポストを投稿する)
-- [/posting/timeline/home/list - ユーザーのホームタイムラインを一覧で取得する](api-docs-(ja)-of-REST-API#ユーザーのホームタイムラインを一覧で取得する)
+- [/posting/create-chat - 新しいChatポストを投稿する](api-docs-(ja)-of-HTTP-API#新しいchatポストを投稿する)
+- [/posting/timeline/home/list - ユーザーのホームタイムラインを一覧で取得する](api-docs-(ja)-of-HTTP-API#ユーザーのホームタイムラインを一覧で取得する)
 ----
 
 ### 新しいChatポストを投稿する
