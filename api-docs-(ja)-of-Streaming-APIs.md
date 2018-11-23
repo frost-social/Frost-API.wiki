@@ -62,7 +62,7 @@ params     |object        |False
 }
 ```
 レスポンス
-```
+```json
 {
   "event": "request",
   "data": {
