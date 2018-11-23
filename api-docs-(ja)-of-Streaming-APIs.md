@@ -26,7 +26,7 @@ data   | APIの利用に必要なデータを指定します。(イベントデ�
     "id": "4",
     "endpoint": "/posting/create-chat",
     "params": {
-      "text": "おはようございます"
+      "text": "コーヒー1杯で1回です"
     }
   }
 }
@@ -54,7 +54,7 @@ params     |object        |False
   "data": {
     "endpoint":"/posting/create-chat",
     "params": {
-        "text": "おはようございます"
+        "text": "コーヒー1杯で1回です"
     },
     "id": "3"
   }
@@ -72,7 +72,7 @@ params     |object        |False
       "chatPosting": {
         "createdAt": 1542525441,
         "id": "5bf1120154d6cf2a485bcb6e",
-        "text": "おはようございます",
+        "text": "コーヒー1杯で1回です",
         "type": "chat",
         "user": {
           "createdAt": 1500702964,
