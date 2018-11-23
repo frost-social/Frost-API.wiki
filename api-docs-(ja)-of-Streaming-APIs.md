@@ -3,7 +3,10 @@
 ----
 ***目次***
 - [Request API](api-docs-(ja)-of-Streaming-APIs#request-api)
+  - [エンドポイントにリクエストする](api-docs-(ja)-of-Streaming-APIs#エンドポイントにリクエストする)
 - [EventStream API](api-docs-(ja)-of-Streaming-APIs#eventstream-api)
+  - [イベントストリームを購読する](api-docs-(ja)-of-Streaming-APIs#イベントストリームを購読する)
+  - [イベントストリームを購読解除する](api-docs-(ja)-of-Streaming-APIs#イベントストリームを購読解除する)
 ----
 WebSocketプロトコルに従って接続します。  
 `wss://(APIサーバのドメイン名)?access_token=(AccessToken)` に接続してください。  
