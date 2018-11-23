@@ -138,7 +138,6 @@ idプロパティは`number`型もしくは`string`型である必要があり�
 
 sourceNameに指定できる値については[こちら](api-docs-(ja)-of-Streaming-APIs#sourceNameに指定できる値)を参照してください。  
 
-
 #### 例  
 ##### リクエスト
 ```json
@@ -184,7 +183,9 @@ sourceNameに指定できる値については[こちら](api-docs-(ja)-of-Strea
 }
 ```
 
-idプロパティは`number`型もしくは`string`型である必要がありますが、`number`型として渡された数値は整数であるべきです。小数を含む数値を指定することは推奨されません。
+idプロパティは`number`型もしくは`string`型である必要がありますが、`number`型として渡された数値は整数であるべきです。小数を含む数値を指定することは推奨されません。  
+
+sourceNameに指定できる値については[こちら](api-docs-(ja)-of-Streaming-APIs#sourceNameに指定できる値)を参照してください。  
 
 #### 例
 ##### リクエスト
