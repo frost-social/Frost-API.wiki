@@ -3,7 +3,7 @@
 ----
 ***目次***
 - [Request API](api-docs-(ja)-of-Streaming-APIs#request-api)
-- [Events API](api-docs-(ja)-of-Streaming-APIs#events-api)
+- [EventStream API](api-docs-(ja)-of-Streaming-APIs#eventstream-api)
 ----
 WebSocketプロトコルに従って接続します。  
 `wss://(APIサーバのドメイン名)?access_token=(AccessToken)`に接続してください。  
@@ -95,12 +95,12 @@ params     |object        |False
 }
 ```
 
-## Events API
+## EventStream API
 リアルタイムにタイムラインや通知を受信するためのAPIです。  
 
 ### イベントストリームを購読する
 #### イベント名
-    events.subscribe
+    eventStream.subscribe
 #### イベントデータ
 プロパティ名|型            |必須
 -----------|--------------|------
@@ -111,7 +111,7 @@ sourceName |string        |True
 リクエスト
 ```json
 {
-  "event": "events.subscribe",
+  "event": "eventStream.subscribe",
   "data": {
     "id": "1",
     "sourceName": "homeTimeline"
@@ -121,7 +121,7 @@ sourceName |string        |True
 レスポンス
 ```json
 {
-  "event": "events.subscribe",
+  "event": "eventStream.subscribe",
   "data": {
     "success": true,
     "message": "subscribed home timeline"
@@ -131,7 +131,7 @@ sourceName |string        |True
 
 ### イベントストリームを購読解除する
 #### イベント名
-    events.unubscribe
+    eventStream.unubscribe
 #### イベントデータ
 プロパティ名|型            |必須
 -----------|--------------|------
@@ -142,7 +142,7 @@ sourceName |string        |True
 リクエスト
 ```json
 {
-  "event": "events.unsubscribe",
+  "event": "eventStream.unsubscribe",
   "data": {
     "id": "1",
     "sourceName": "homeTimeline"
@@ -152,7 +152,7 @@ sourceName |string        |True
 レスポンス
 ```json
 {
-  "event": "events.unsubscribe",
+  "event": "eventStream.unsubscribe",
   "data": {
     "success": true,
     "message": "unsubscribed home timeline"
