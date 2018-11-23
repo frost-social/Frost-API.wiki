@@ -19,7 +19,7 @@ data   | APIの利用に必要なデータを指定します。(イベントデ�
 
 Streaming APIsではこのオブジェクトのことを「イベントオブジェクト」と呼んでいます。  
 
-### 例
+### イベントオブジェクトの例
 ```json
 {
   "event": "イベント名",
@@ -39,21 +39,23 @@ HTTPリクエストがその都度発生しないため、オーバーヘッド�
 #### イベントデータの構造(リクエスト)
 ```
 {
-  id: number(integer) | string,
+  id: number | string,
   endpoint: string,
   params: object?
 }
 ```
 
-#### イベントデータ(レスポンス)
+#### イベントデータの構造(レスポンス)
 ```
 {
-  id: number(integer) | string,
+  id: number | string,
   success: boolean,
   statusCode: number,
   resource: any?
 }
 ```
+
+idプロパティは`number`型もしくは`string`型である必要がありますが、`number`型として渡された数値は整数であるべきです。小数を含む数値を指定することは推奨されません。
 
 #### 例
 ##### リクエスト
@@ -109,23 +111,26 @@ HTTPリクエストがその都度発生しないため、オーバーヘッド�
 ### イベントストリームを購読する
 #### イベント名
 `eventStream.subscribe`
-#### イベントデータ(リクエスト)
+
+#### イベントデータの構造(リクエスト時)
 ```
 {
-  id: number(integer) | string,
+  id: number | string,
   sourceName: string
 }
 ```
 
-#### イベントデータ(レスポンス)
+#### イベントデータの構造(レスポンス時)
 ```
 {
-  id: number(should integer) | string,
+  id: number | string,
   success: boolean,
   message: string?,
   error: {message: string}?
 }
 ```
+
+idプロパティは`number`型もしくは`string`型である必要がありますが、`number`型として渡された数値は整数であるべきです。小数を含む数値を指定することは推奨されません。
 
 #### 例  
 ##### リクエスト
@@ -154,23 +159,25 @@ HTTPリクエストがその都度発生しないため、オーバーヘッド�
 #### イベント名
 `eventStream.unubscribe`
 
-#### イベントデータ(リクエスト)
+#### イベントデータの構造(リクエスト時)
 ```
 {
-  id: number(integer) | string,
+  id: number | string,
   sourceName: string
 }
 ```
 
-#### イベントデータ(レスポンス)
+#### イベントデータの構造(レスポンス時)
 ```
 {
-  id: number(should integer) | string,
+  id: number | string,
   success: boolean,
   message: string?,
   error: {message: string}?
 }
 ```
+
+idプロパティは`number`型もしくは`string`型である必要がありますが、`number`型として渡された数値は整数であるべきです。小数を含む数値を指定することは推奨されません。
 
 #### 例
 ##### リクエスト
