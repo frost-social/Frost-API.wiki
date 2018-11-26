@@ -53,7 +53,6 @@ HTTPリクエストがその都度発生しないため、オーバーヘッド�
 {
   id: number | string,
   success: boolean,
-  statusCode: number,
   resource: any?
 }
 ```
@@ -81,9 +80,8 @@ idプロパティに`number`型の値で渡す場合、その値は整数であ�
   "data": {
     "id": "3",
     "success": true,
-    "statusCode": 200,
     "resource": {
-      "chatPosting": {
+      "posting": {
         "createdAt": 1542525441,
         "id": "5bf1120154d6cf2a485bcb6e",
         "text": "コーヒー1杯で1回です",
