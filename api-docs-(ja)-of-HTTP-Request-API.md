@@ -5,8 +5,8 @@ AccessTokenを利用することで付与(Grant)されているスコープ範�
 
 ----
 ***目次***
-- [オブジェクト一覧](api-docs-(ja)-of-HTTP-API#オブジェクト)
-- [エンドポイント一覧](api-docs-(ja)-of-HTTP-API#エンドポイント)
+- [オブジェクト一覧](api-docs-(ja)-of-HTTP-Request-API#オブジェクト)
+- [エンドポイント一覧](api-docs-(ja)-of-HTTP-Request-API#エンドポイント)
 ----
 
 ## オブジェクト
@@ -41,8 +41,8 @@ AccessTokenを利用することで付与(Grant)されているスコープ範�
 ## エンドポイント
 ----
 ***目次***
-- [/posting/create-chat - 新しいChatポストを投稿する](api-docs-(ja)-of-HTTP-API#新しいchatポストを投稿する)
-- [/posting/timeline/home/list - ユーザーのホームタイムラインを一覧で取得する](api-docs-(ja)-of-HTTP-API#ユーザーのホームタイムラインを一覧で取得する)
+- [/posting/create-chat - 新しいChatポストを投稿する](api-docs-(ja)-of-HTTP-Request-API#新しいchatポストを投稿する)
+- [/posting/timeline/home/list - ユーザーのホームタイムラインを一覧で取得する](api-docs-(ja)-of-HTTP-Request-API#ユーザーのホームタイムラインを一覧で取得する)
 ----
 
 ### 新しいChatポストを投稿する
