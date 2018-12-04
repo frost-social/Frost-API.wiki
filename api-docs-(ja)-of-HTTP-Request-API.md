@@ -13,32 +13,28 @@ AccessTokenを利用することで付与(Grant)されているスコープ範�
 ### User
 ```json
 {
-  "user": {
-    "createdAt": 1500702964,
-    "description": "コーヒーが好きです",
-    "followersCount": 7,
-    "followingsCount": 16,
-    "iconFileId": "5a813952bf8f203120a6b189",
-    "id": "5972e8f4d61aea367cbf6972",
-    "name": "香風智乃",
-    "postingsCount": {
-      "chat": 173
-    },
-    "screenName": "chino123"
-  }
+  "createdAt": 1500702964,
+  "description": "コーヒーが好きです",
+  "followersCount": 7,
+  "followingsCount": 16,
+  "iconFileId": "5a813952bf8f203120a6b189",
+  "id": "5972e8f4d61aea367cbf6972",
+  "name": "香風智乃",
+  "postingsCount": {
+    "chat": 173
+  },
+  "screenName": "chino123"
 }
 ```
 
 ### Chat Posting
 ```json
 {
-  "posting": {
-    "createdAt": 1542525441,
-    "id": "5bf1120154d6cf2a485bcb6e",
-    "text": "コーヒー1杯で1回です",
-    "type": "chat",
-    "user": { "Userオブジェクトが入ります" }
-  }
+  "createdAt": 1542525441,
+  "id": "5bf1120154d6cf2a485bcb6e",
+  "text": "コーヒー1杯で1回です",
+  "type": "chat",
+  "user": { "Userオブジェクトが入ります" }
 }
 ```
 
@@ -57,7 +53,7 @@ AccessTokenを利用することで付与(Grant)されているスコープ範�
 - `post.write`
 
 #### パラメータ
-| パラメータ名 | 型 | 備考 |
+| パラメータ名 | 型 | 説明 |
 |------|------|------|
 | text | string | **必須**。ポストの本文を指定します。 |
 | attachments | fileId[]? | 添付するメディアのIDを配列で指定します。 |
@@ -69,30 +65,30 @@ POST /posting/create-chat
 { "text": "コーヒー1杯で1回です" }
 ```
 
-#### レスポンス
+#### レスポンス例
     status: 200 OK
 ```json
 {
-    "postStatus": {
-        "createdAt": 1524890102,
-        "id": "5ae3f9f630f9d22b8499f162",
-        "text": "コーヒー1杯で1回です",
-        "type": "status",
-        "user": {
-            "createdAt": 1500702964,
-            "description": "コーヒーが好きです",
-            "followersCount": 3,
-            "followingsCount": 5,
-            "iconFileId": "5a813952bf8f203120a6b189",
-            "id": "5972e8f4d61aea367cbf6972",
-            "name": "香風智乃",
-            "postsCount": {
-                "status": 173
-            },
-            "screenName": "chino"
-        },
-        "userId": "5972e8f4d61aea367cbf6972"
-    }
+  "resultType": "posting",
+  "result": {
+      "createdAt": 1524890102,
+      "id": "5ae3f9f630f9d22b8499f162",
+      "text": "コーヒー1杯で1回です",
+      "type": "chat",
+      "user": {
+          "createdAt": 1500702964,
+          "description": "コーヒーが好きです",
+          "followersCount": 3,
+          "followingsCount": 5,
+          "iconFileId": "5a813952bf8f203120a6b189",
+          "id": "5972e8f4d61aea367cbf6972",
+          "name": "香風智乃",
+          "postingsCount": {
+              "chat": 173
+          },
+          "screenName": "chino123"
+      }
+  }
 }
 ```
 
@@ -107,7 +103,7 @@ POST /posting/create-chat
 - `user.read`
 
 #### パラメータ
-| パラメータ名 | 型 | 備考 |
+| パラメータ名 | 型 | 説明 |
 |------|------|------|
 | userId | string | ユーザーID |
 | limit | number? | 取得したい件数を指定します。最大100件。デフォルト値は30件。 |
@@ -119,11 +115,12 @@ POST /posting/timeline/home/list
 {"userId": "5972e8f4d61aea367cbf6972", "limit": 5}
 ```
 
-#### レスポンス
+#### レスポンス例
     status: 200 OK
 ```json
 {
-    "posts": [{ "postオブジェクト" }, { "postオブジェクト" }, ...]
+  "resultType": "postings",
+  "result": [{ "postingオブジェクト" }, { "postingオブジェクト" }, ...]
 }
 ```
 
