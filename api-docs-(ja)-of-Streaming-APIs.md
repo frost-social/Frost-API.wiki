@@ -2,7 +2,7 @@
 # Streaming APIs
 ----
 ***目次***
-- [Request API](api-docs-(ja)-of-Streaming-APIs#request-api)
+- [Streaming Request API](api-docs-(ja)-of-Streaming-APIs#streaming-request-api)
   - [エンドポイントにリクエストする](api-docs-(ja)-of-Streaming-APIs#エンドポイントにリクエストする)
 - [EventStream API](api-docs-(ja)-of-Streaming-APIs#eventstream-api)
   - [イベントストリームを購読する](api-docs-(ja)-of-Streaming-APIs#イベントストリームを購読する)
@@ -42,7 +42,7 @@ ReasonId          | 説明
 
 [編集中]
 
-## Request API
+## Streaming Request API
 各エンドポイントへのリクエストをWebSocketのコネクション上から行えるようにするAPIです。  
 HTTPリクエストがその都度発生しないため、オーバーヘッドを小さくすることが出来ます。  
 
