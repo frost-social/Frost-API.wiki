@@ -7,7 +7,7 @@
 
 ----
 ***API一覧***
-- [HTTP API](api-docs-(ja)-of-HTTP-API)
+- [HTTP Request API](api-docs-(ja)-of-HTTP-Request-API)
 - [Streaming APIs](api-docs-(ja)-of-Streaming-APIs)
   - [Streaming Request API](api-docs-(ja)-of-Streaming-APIs#streaming-request-api)
   - [EventStream API](api-docs-(ja)-of-Streaming-APIs#eventstream-api)
