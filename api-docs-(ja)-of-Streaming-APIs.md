@@ -76,7 +76,7 @@ HTTPリクエストがその都度発生しないため、オーバーヘッド�
 
 `id`プロパティに`number`型の値で渡す場合、その値は整数であるべきです。小数を含む数値を渡したいときは文字列にして渡してください。  
 
-`error.reason`に設定される値については[こちら](api-docs-(ja)-of-Streaming-APIs#エラー時のフレームデータに含まれるerror.reasonプロパティについて)を参照してください。  
+`error.reason`に設定される値については[こちら](api-docs-(ja)-of-Streaming-APIs#エラー時のフレームデータに含まれるerrorreasonプロパティについて)を参照してください。  
 
 #### 例
 ##### リクエスト
@@ -156,7 +156,7 @@ HTTPリクエストがその都度発生しないため、オーバーヘッド�
 
 sourceNameに指定できる値については[こちら](api-docs-(ja)-of-Streaming-APIs#sourceNameに指定できる値)を参照してください。  
 
-`error.reason`に設定される値については[こちら](api-docs-(ja)-of-Streaming-APIs#エラー時のフレームデータに含まれるerror.reasonプロパティについて)を参照してください。  
+`error.reason`に設定される値については[こちら](api-docs-(ja)-of-Streaming-APIs#エラー時のフレームデータに含まれるerrorreasonプロパティについて)を参照してください。  
 
 #### 例  
 ##### リクエスト
@@ -208,7 +208,7 @@ sourceNameに指定できる値については[こちら](api-docs-(ja)-of-Strea
 
 sourceNameに指定できる値については[こちら](api-docs-(ja)-of-Streaming-APIs#sourceNameに指定できる値)を参照してください。  
 
-`error.reason`に設定される値については[こちら](api-docs-(ja)-of-Streaming-APIs#エラー時のフレームデータに含まれるerror.reasonプロパティについて)を参照してください。  
+`error.reason`に設定される値については[こちら](api-docs-(ja)-of-Streaming-APIs#エラー時のフレームデータに含まれるerrorreasonプロパティについて)を参照してください。  
 
 #### 例
 ##### リクエスト
