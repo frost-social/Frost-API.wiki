@@ -47,19 +47,23 @@ HTTPリクエストがその都度発生しないため、オーバーヘッド�
   params: object?
 }
 ```
-
-#### イベントデータの構造(レスポンス)
+#### イベントデータの構造(成功時レスポンス)
 ```
 {
   id: number | string,
-  success: boolean,
-  resource: any?
+  resultType: string,
+  result: object
+}
+```
+#### イベントデータの構造(エラー時レスポンス)
+```
+{
+  id: number | string,
+  error: {reason: string(ReasonId), message: string}
 }
 ```
 
-`id`プロパティに`number`型の値で渡す場合、その値は整数であるべきです。小数を含む数値を渡すことは推奨されません。  
-
-`success`プロパティはRequest APIの実行に成功したかどうかを示すものです。これにはRequest APIが内部的に呼び出すAPIのエラーは含まれません。
+`id`プロパティに`number`型の値で渡す場合、その値は整数であるべきです。小数を含む数値を渡したいときは文字列にして渡してください。  
 
 #### 例
 ##### リクエスト
@@ -81,27 +85,24 @@ HTTPリクエストがその都度発生しないため、オーバーヘッド�
   "event": "request",
   "data": {
     "id": "3",
-    "success": true,
-    "resource": {
-      "posting": {
-        "createdAt": 1542525441,
-        "id": "5bf1120154d6cf2a485bcb6e",
-        "text": "コーヒー1杯で1回です",
-        "type": "chat",
-        "user": {
-          "createdAt": 1500702964,
-          "description": "コーヒーが好きです",
-          "followersCount": 7,
-          "followingsCount": 16,
-          "iconFileId": "5a813952bf8f203120a6b189",
-          "id": "5972e8f4d61aea367cbf6972",
-          "name": "香風智乃",
-          "postsCount": {
-            "status": 252
-          },
-          "screenName": "chino123"
+    "resultType": "posting",
+    "result": {
+      "createdAt": 1542525441,
+      "id": "5bf1120154d6cf2a485bcb6e",
+      "text": "コーヒー1杯で1回です",
+      "type": "chat",
+      "user": {
+        "createdAt": 1500702964,
+        "description": "コーヒーが好きです",
+        "followersCount": 7,
+        "followingsCount": 16,
+        "iconFileId": "5a813952bf8f203120a6b189",
+        "id": "5972e8f4d61aea367cbf6972",
+        "name": "香風智乃",
+        "postingsCount": {
+          "chat": 252
         },
-        "userId": "5972e8f4d61aea367cbf6972"
+        "screenName": "chino123"
       }
     }
   }
@@ -118,8 +119,7 @@ HTTPリクエストがその都度発生しないため、オーバーヘッド�
 ### イベントストリームを購読する
 #### イベント名
 `eventStream.subscribe`
-
-#### イベントデータの構造(リクエスト時)
+#### イベントデータの構造(リクエスト)
 ```
 {
   id: number | string,
@@ -127,17 +127,22 @@ HTTPリクエストがその都度発生しないため、オーバーヘッド�
 }
 ```
 
-#### イベントデータの構造(レスポンス時)
+#### イベントデータの構造(成功時レスポンス)
 ```
 {
   id: number | string,
-  success: boolean,
-  message: string?,
-  error: {message: string}?
+  result: {message: string}
+}
+```
+#### イベントデータの構造(エラー時レスポンス)
+```
+{
+  id: number | string,
+  error: {reason: string(ReasonId), message: string}
 }
 ```
 
-idプロパティに`number`型の値で渡す場合、その値は整数であるべきです。小数を含む数値を渡すことは推奨されません。  
+`id`プロパティに`number`型の値で渡す場合、その値は整数であるべきです。小数を含む数値を渡したいときは文字列にして渡してください。  
 
 sourceNameに指定できる値については[こちら](api-docs-(ja)-of-Streaming-APIs#sourceNameに指定できる値)を参照してください。  
 
@@ -158,8 +163,9 @@ sourceNameに指定できる値については[こちら](api-docs-(ja)-of-Strea
   "event": "eventStream.subscribe",
   "data": {
     "id": "1",
-    "success": true,
-    "message": "subscribed home timeline"
+    "result": {
+      "message": "subscribed home timeline"
+    }
   }
 }
 ```
@@ -167,26 +173,29 @@ sourceNameに指定できる値については[こちら](api-docs-(ja)-of-Strea
 ### イベントストリームを購読解除する
 #### イベント名
 `eventStream.unubscribe`
-
-#### イベントデータの構造(リクエスト時)
+#### イベントデータの構造(リクエスト)
 ```
 {
   id: number | string,
   sourceName: string
 }
 ```
-
-#### イベントデータの構造(レスポンス時)
+#### イベントデータの構造(成功時レスポンス)
 ```
 {
   id: number | string,
-  success: boolean,
-  message: string?,
-  error: {message: string}?
+  result: {message: string}
+}
+```
+#### イベントデータの構造(エラー時レスポンス)
+```
+{
+  id: number | string,
+  error: {reason: string(ReasonId), message: string}
 }
 ```
 
-idプロパティに`number`型の値で渡す場合、その値は整数であるべきです。小数を含む数値を渡すことは推奨されません。  
+`id`プロパティに`number`型の値で渡す場合、その値は整数であるべきです。小数を含む数値を渡したいときは文字列にして渡してください。  
 
 sourceNameに指定できる値については[こちら](api-docs-(ja)-of-Streaming-APIs#sourceNameに指定できる値)を参照してください。  
 
@@ -206,9 +215,10 @@ sourceNameに指定できる値については[こちら](api-docs-(ja)-of-Strea
 {
   "event": "eventStream.unsubscribe",
   "data": {
-    "success": true,
     "id": "2",
-    "message": "unsubscribed home timeline"
+    "result": {
+      "message": "unsubscribed home timeline"
+    }
   }
 }
 ```
